@@ -137,4 +137,30 @@ def modified_newton_raphson(func):
         return 1
 
 
+def rk4_step(f, t, y, h):
+	k1 = f(t, y)
+	k2 = f(t + h / 2, y + h * k1 / 2)
+	k3 = f(t + h / 2, y + h * k2 / 2)
+	k4 = f(t + h, y + h * k3)
+	return y + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+
+
+def rk4(f, y0, t0, tf, h):
+	if h == 0:
+		raise ValueError("step size h must not be zero")
+	if tf != t0 and (tf - t0) * h < 0:
+		raise ValueError("h must point from t0 toward tf")
+
+	times, values = [t0], [y0]
+	t, y = t0, y0
+	while t != tf:
+		step = (1 if tf > t else -1) * min(abs(h), abs(tf - t))
+		y = rk4_step(f, t, y, step)
+		t += step
+		if abs(tf - t) < 1e-14 * max(1.0, abs(tf)):
+			t = tf
+		times.append(t)
+		values.append(y)
+	return times, values
+
 
