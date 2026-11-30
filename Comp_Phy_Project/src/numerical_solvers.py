@@ -163,4 +163,18 @@ def rk4(f, y0, t0, tf, h):
 		values.append(y)
 	return times, values
 
+def simpson_one_third(f, a, b, n):
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if n % 2:
+        n += 1
+
+    h = (b - a) / n
+    total = f(a) + f(b)
+
+    for i in range(1, n):
+        x = a + i * h
+        total += (4 if i % 2 else 2) * f(x)
+
+    return total * h / 3
 
