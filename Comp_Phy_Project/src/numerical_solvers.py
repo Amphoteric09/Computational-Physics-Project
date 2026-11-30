@@ -1,23 +1,4 @@
-def modified_newton_raphson(func):
-
-    def convert(x):
-        x = x.replace(" ", "")
-        answer = ""
-
-        for i in range(len(x)):
-            answer += x[i]
-
-            if i + 1 < len(x):
-                a = x[i]
-                b = x[i + 1]
-
-                if (a.isdigit() and b in ("x", "(")) \
-                or (a == "x" and (b.isdigit() or b in ("x", "("))) \
-                or (a == ")" and (b.isdigit() or b in ("x", "("))):
-                    answer += "*"
-
-        return answer.replace("^", "**")
-    function=convert(func)
+def modified_newton_raphson(function):
 
     def f(x):
         return eval(function)
@@ -134,7 +115,7 @@ def modified_newton_raphson(func):
         for r,m in roots:
             return r
     else:
-        return 1
+        	return 1
 
 
 def rk4_step(f, t, y, h):
