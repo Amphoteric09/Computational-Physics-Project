@@ -1,0 +1,56 @@
+{
+  "name": "damped_qubit_non_markovian",
+  "solver": "numerical",
+  "scan_theta": false,
+  "output_dir": "experiments/outputs/",
+  "runs": [
+    {
+      "run_id": 1,
+      "gamma0": 0.1,
+      "lam": 1.0,
+      "theta_deg": 90,
+      "t_max": 20,
+      "n_steps": 4000
+    },
+    {
+      "run_id": 2,
+      "gamma0": 0.5,
+      "lam": 1.0,
+      "theta_deg": 90,
+      "t_max": 20,
+      "n_steps": 4000
+    },
+    {
+      "run_id": 3,
+      "gamma0": 2.0,
+      "lam": 1.0,
+      "theta_deg": 90,
+      "t_max": 20,
+      "n_steps": 4000
+    },
+    {
+      "run_id": 4,
+      "gamma0": 5.0,
+      "lam": 1.0,
+      "theta_deg": 90,
+      "t_max": 20,
+      "n_steps": 4000
+    },
+    {
+      "run_id": 5,
+      "gamma0": 5.0,
+      "lam": 1.0,
+      "theta_deg": 0,
+      "t_max": 20,
+      "n_steps": 4000
+    },
+    {
+      "run_id": 6,
+      "gamma0": 5.0,
+      "lam": 1.0,
+      "theta_deg": 45,
+      "t_max": 20,
+      "n_steps": 4000
+    }
+  ]
+}
